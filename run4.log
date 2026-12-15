@@ -1,0 +1,78 @@
+build	Build debug APK	﻿2026-12-15T13:02:32.8470122Z ##[group]Run gradle assembleDebug --no-daemon
+build	Build debug APK	2026-12-15T13:02:32.8471454Z ^[[36;1mgradle assembleDebug --no-daemon^[[0m
+build	Build debug APK	2026-12-15T13:02:32.8498986Z shell: /usr/bin/bash -e {0}
+build	Build debug APK	2026-12-15T13:02:32.8500030Z env:
+build	Build debug APK	2026-12-15T13:02:32.8501291Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+build	Build debug APK	2026-12-15T13:02:32.8503180Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+build	Build debug APK	2026-12-15T13:02:32.8504762Z ##[endgroup]
+build	Build debug APK	2026-12-15T13:02:33.8629918Z 
+build	Build debug APK	2026-12-15T13:02:33.8632302Z Welcome to Gradle 9.9.3!
+build	Build debug APK	2026-12-15T13:02:33.8633425Z 
+build	Build debug APK	2026-12-15T13:02:33.8634273Z Here are the highlights of this release:
+build	Build debug APK	2026-12-15T13:02:33.8636362Z  - Performance improvements for Kotlin DSL compilation
+build	Build debug APK	2026-12-15T13:02:33.8638765Z  - Test filtering for non-method JUnit Platform tests
+build	Build debug APK	2026-12-15T13:02:33.8640699Z  - Wrapper settings preserved on upgrade
+build	Build debug APK	2026-12-15T13:02:33.8642263Z  - Predefined groups in the Problems API
+build	Build debug APK	2026-12-15T13:02:33.8643049Z 
+build	Build debug APK	2026-12-15T13:02:33.8643807Z For more details see https://docs.gradle.org/9.9.3/release-notes.html
+build	Build debug APK	2026-12-15T13:02:33.8645043Z 
+build	Build debug APK	2026-12-15T13:02:34.2571497Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.9.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+build	Build debug APK	2026-12-15T13:02:38.1566532Z Daemon will be stopped at the end of the build 
+build	Build debug APK	2026-12-15T13:03:43.6573427Z Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+build	Build debug APK	2026-12-15T13:03:43.9566660Z > Task :app:preBuild UP-TO-DATE
+build	Build debug APK	2026-12-15T13:03:43.9568174Z > Task :app:preDebugBuild UP-TO-DATE
+build	Build debug APK	2026-12-15T13:03:43.9569347Z > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+build	Build debug APK	2026-12-15T13:03:44.0567062Z > Task :app:checkKotlinGradlePluginConfigurationErrors
+build	Build debug APK	2026-12-15T13:03:48.8570013Z > Task :app:generateDebugResValues
+build	Build debug APK	2026-12-15T13:03:48.8571822Z > Task :app:checkDebugAarMetadata
+build	Build debug APK	2026-12-15T13:03:48.9566426Z > Task :app:mapDebugSourceSetPaths
+build	Build debug APK	2026-12-15T13:03:48.9578003Z > Task :app:generateDebugResources
+build	Build debug APK	2026-12-15T13:03:49.6566218Z > Task :app:packageDebugResources
+build	Build debug APK	2026-12-15T13:03:50.1566230Z > Task :app:mergeDebugResources
+build	Build debug APK	2026-12-15T13:03:51.8584267Z > Task :app:createDebugCompatibleScreenManifests
+build	Build debug APK	2026-12-15T13:03:51.8608567Z > Task :app:extractDeepLinksDebug
+build	Build debug APK	2026-12-15T13:03:51.8637920Z > Task :app:parseDebugLocalResources
+build	Build debug APK	2026-12-15T13:03:52.0582358Z > Task :app:processDebugMainManifest
+build	Build debug APK	2026-12-15T13:03:52.1568855Z > Task :app:processDebugManifest
+build	Build debug APK	2026-12-15T13:03:52.1598338Z > Task :app:javaPreCompileDebug
+build	Build debug APK	2026-12-15T13:03:52.2568975Z > Task :app:mergeDebugShaders
+build	Build debug APK	2026-12-15T13:03:52.2630419Z > Task :app:compileDebugShaders NO-SOURCE
+build	Build debug APK	2026-12-15T13:03:52.2650906Z > Task :app:generateDebugAssets UP-TO-DATE
+build	Build debug APK	2026-12-15T13:03:52.2678264Z > Task :app:mergeDebugAssets
+build	Build debug APK	2026-12-15T13:03:52.2716375Z > Task :app:compressDebugAssets
+build	Build debug APK	2026-12-15T13:03:52.2718692Z > Task :app:desugarDebugFileDependencies
+build	Build debug APK	2026-12-15T13:03:52.9599423Z > Task :app:mergeDebugJniLibFolders
+build	Build debug APK	2026-12-15T13:03:52.9608219Z > Task :app:checkDebugDuplicateClasses
+build	Build debug APK	2026-12-15T13:03:53.0598784Z > Task :app:mergeDebugNativeLibs
+build	Build debug APK	2026-12-15T13:04:12.5585693Z > Task :app:processDebugManifestForPackage
+build	Build debug APK	2026-12-15T13:04:12.5607814Z > Task :app:mergeLibDexDebug
+build	Build debug APK	2026-12-15T13:04:12.5648467Z 
+build	Build debug APK	2026-12-15T13:04:12.5678046Z > Task :app:stripDebugDebugSymbols
+build	Build debug APK	2026-12-15T13:04:12.5679090Z Unable to strip the following libraries, packaging them as they are: libimage_processing_util_jni.so.
+build	Build debug APK	2026-12-15T13:04:13.7564390Z 
+build	Build debug APK	2026-12-15T13:04:13.7567606Z > Task :app:processDebugResources FAILED
+build	Build debug APK	2026-12-15T13:04:15.3598480Z > Task :app:mergeExtDexDebug
+build	Build debug APK	2026-12-15T13:04:15.4565283Z 
+build	Build debug APK	2026-12-15T13:04:15.4565442Z 
+build	Build debug APK	2026-12-15T13:04:15.4566701Z [Incubating] Problems report is available at: file:///home/runner/work/Game/Game/build/reports/problems/problems-report.html
+build	Build debug APK	2026-12-15T13:04:15.4578755Z FAILURE: Build failed with an exception.
+build	Build debug APK	2026-12-15T13:04:15.4579295Z 
+build	Build debug APK	2026-12-15T13:04:15.4586322Z 
+build	Build debug APK	2026-12-15T13:04:15.4587290Z Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+build	Build debug APK	2026-12-15T13:04:15.4587934Z 
+build	Build debug APK	2026-12-15T13:04:15.4588760Z You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+build	Build debug APK	2026-12-15T13:04:15.4589626Z 
+build	Build debug APK	2026-12-15T13:04:15.4590456Z For more on this, please refer to https://docs.gradle.org/9.9.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+build	Build debug APK	2026-12-15T13:04:15.4591584Z 24 actionable tasks: 24 executed
+build	Build debug APK	2026-12-15T13:04:15.4594128Z * What went wrong:
+build	Build debug APK	2026-12-15T13:04:15.4595873Z Execution failed for task ':app:processDebugResources' (registered by plugin 'com.android.internal.application').
+build	Build debug APK	2026-12-15T13:04:15.4597964Z > Cannot mutate the dependencies of configuration ':app:debugCompileClasspath' after the configuration was resolved. After a configuration has been observed, it should not be modified.
+build	Build debug APK	2026-12-15T13:04:15.4599224Z 
+build	Build debug APK	2026-12-15T13:04:15.4599530Z * Try:
+build	Build debug APK	2026-12-15T13:04:15.4600226Z > Run with --stacktrace option to get the stack trace.
+build	Build debug APK	2026-12-15T13:04:15.4601057Z > Run with --info or --debug option to get more log output.
+build	Build debug APK	2026-12-15T13:04:15.4602026Z > Run with --scan to get full insights from a Build Scan (powered by Develocity).
+build	Build debug APK	2026-12-15T13:04:15.4603044Z > Get more help at https://help.gradle.org.
+build	Build debug APK	2026-12-15T13:04:15.4603538Z 
+build	Build debug APK	2026-12-15T13:04:15.4603871Z BUILD FAILED in 1m 42s
+build	Build debug APK	2026-12-15T13:04:15.6634230Z ##[error]Process completed with exit code 1.
