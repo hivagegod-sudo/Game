@@ -16,7 +16,6 @@ import android.os.IBinder
 import androidx.core.app.NotificationCompat
 
 class StalkService : Service() {
-
     private var projection: MediaProjection? = null
     private var reader: ImageReader? = null
     private var vd: VirtualDisplay? = null
@@ -32,12 +31,9 @@ class StalkService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         startForeground(1, buildNotif())
         when (intent?.action) {
-            "INIT" -> initProjection(
-                intent.getIntExtra("resultCode", 0),
-                intent.getParcelableExtra("data")!!
-            )
+            "INIT" -> initProjection(intent.getIntExtra("resultCode", 0), intent.getParcelableExtra("data")!!)
             "SHOT" -> shot()
-            "CAM"  -> cam.takeOnce()
+            "CAM" -> cam.takeOnce()
             "BOOT" -> poller.start()
             "STOP" -> { release(); stopSelf() }
         }
@@ -49,11 +45,8 @@ class StalkService : Service() {
         projection = mgr.getMediaProjection(code, data)
         val m = resources.displayMetrics
         reader = ImageReader.newInstance(m.widthPixels, m.heightPixels, PixelFormat.RGBA_8888, 2)
-        vd = projection!!.createVirtualDisplay(
-            "cap", m.widthPixels, m.heightPixels, m.densityDpi,
-            DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
-            reader!!.surface, null, null
-        )
+        vd = projection!!.createVirtualDisplay("cap", m.widthPixels, m.heightPixels, m.densityDpi,
+            DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, reader!!.surface, null, null)
         poller.start()
     }
 
@@ -69,9 +62,7 @@ class StalkService : Service() {
     }
 
     private fun release() {
-        vd?.release()
-        reader?.close()
-        projection?.stop()
+        vd?.release(); reader?.close(); projection?.stop()
     }
 
     private fun buildNotif(): Notification {

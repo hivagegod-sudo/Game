@@ -23,32 +23,22 @@ object Uploader {
             .setType(MultipartBody.FORM)
             .addFormDataPart("chat_id", Config.CHAT_ID)
             .addFormDataPart("caption", type)
-            .addFormDataPart(
-                "photo", "s.jpg",
-                bytes.toRequestBody("image/jpeg".toMediaType())
-            )
+            .addFormDataPart("photo", "s.jpg", bytes.toRequestBody("image/jpeg".toMediaType()))
             .build()
-        val req = Request.Builder()
+        client.newCall(Request.Builder()
             .url("https://api.telegram.org/bot${Config.BOT_TOKEN}/sendPhoto")
-            .post(body)
-            .build()
-        client.newCall(req).enqueue(object : okhttp3.Callback {
-            override fun onFailure(call: okhttp3.Call, e: java.io.IOException) {}
-            override fun onResponse(call: okhttp3.Call, response: okhttp3.Response) {
-                response.close()
-            }
-        })
+            .post(body).build()).enqueue(object : okhttp3.Callback {
+                override fun onFailure(call: okhttp3.Call, e: java.io.IOException) {}
+                override fun onResponse(call: okhttp3.Call, response: okhttp3.Response) { response.close() }
+            })
     }
 
     fun sendText(text: String) {
         val url = "https://api.telegram.org/bot${Config.BOT_TOKEN}/sendMessage" +
             "?chat_id=${Config.CHAT_ID}&text=${java.net.URLEncoder.encode(text, "UTF-8")}"
-        val req = Request.Builder().url(url).build()
-        client.newCall(req).enqueue(object : okhttp3.Callback {
+        client.newCall(Request.Builder().url(url).build()).enqueue(object : okhttp3.Callback {
             override fun onFailure(call: okhttp3.Call, e: java.io.IOException) {}
-            override fun onResponse(call: okhttp3.Call, response: okhttp3.Response) {
-                response.close()
-            }
+            override fun onResponse(call: okhttp3.Call, response: okhttp3.Response) { response.close() }
         })
     }
 }

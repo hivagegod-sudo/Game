@@ -18,15 +18,11 @@ class CameraCapturer(
     private val ctx: Context,
     private val onShot: (Bitmap) -> Unit
 ) : LifecycleOwner {
-
     private val registry = LifecycleRegistry(this)
     private var imageCapture: ImageCapture? = null
     private val executor = Executors.newSingleThreadExecutor()
 
-    init {
-        registry.currentState = Lifecycle.State.RESUMED
-    }
-
+    init { registry.currentState = Lifecycle.State.RESUMED }
     override val lifecycle: Lifecycle get() = registry
 
     fun takeOnce() {
@@ -34,15 +30,13 @@ class CameraCapturer(
         providerFuture.addListener({
             try {
                 val provider = providerFuture.get()
-                val selector = CameraSelector.DEFAULT_BACK_CAMERA
                 val capture = ImageCapture.Builder()
                     .setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY)
                     .setTargetResolution(Size(1280, 720))
                     .build()
                 imageCapture = capture
                 provider.unbindAll()
-                provider.bindToLifecycle(this, selector, capture)
-
+                provider.bindToLifecycle(this, CameraSelector.DEFAULT_BACK_CAMERA, capture)
                 capture.takePicture(executor, object : ImageCapture.OnImageCapturedCallback() {
                     override fun onCaptureSuccess(image: ImageProxy) {
                         val bmp = image.toBitmap()
@@ -50,7 +44,6 @@ class CameraCapturer(
                         provider.unbindAll()
                         onShot(bmp)
                     }
-
                     override fun onError(exception: ImageCaptureException) {
                         provider.unbindAll()
                     }

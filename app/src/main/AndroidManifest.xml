@@ -11,7 +11,6 @@
 
     <application
         android:label="Game"
-        android:icon="@mipmap/ic_launcher"
         android:theme="@style/Theme.AppCompat.NoActionBar">
 
         <activity
